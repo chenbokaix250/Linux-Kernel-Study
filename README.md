@@ -1,0 +1,9 @@
+# Linux Kernel Study
+固定基线：Linux v6.12.121，ARM64。官方源码：https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.121.tar.xz
+
+| 编号 | 主题 | 状态 |
+|---|---|---|
+| 001 | [ARM64 启动与 PID 1](01-Boot/Day-001-arm64-boot.md) | 文档已交付，实验待执行 |
+| 002 | setup_arch、DTB 与 memblock | 下一课 |
+
+后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
