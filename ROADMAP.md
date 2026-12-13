@@ -1,0 +1,40 @@
+# Linux v6.12.121 ARM64 研读路线
+
+固定版本，不追踪 master。编号为文档序号，允许后续细化，不跳过未完成专题。完成标记表示正文已提交，不代表实验已运行。
+
+## 启动与进程调度
+- [x] 001 ARM64 boot
+- [x] 002 setup_arch / DTB / memblock
+- [ ] 003 MMU 与页表
+- [ ] 004 initcall
+- [ ] 005 SMP / PSCI
+- [ ] 006 task_struct
+- [ ] 007 fork / clone
+- [ ] 008 exec / ELF
+- [ ] 009 exit
+- [ ] 010 kthread
+- [ ] 011 scheduler core
+- [ ] 012 EEVDF
+- [ ] 013 RT / deadline
+- [ ] 014 ARM64 context switch
+- [ ] 015 wait / wakeup
+- [ ] 016 SMP balancing
+
+## 后续专题池（按依赖逐步编号）
+| 子系统 | 独立专题 |
+|---|---|
+| 内存 | PFN与zone；Buddy；SLUB；vmalloc；VMA；缺页；匿名页；文件页；回收；OOM；compaction；THP；NUMA；CMA |
+| 并发 | 原子操作；ARM64内存屏障；spinlock；mutex；rwsem；seqlock；completion；RCU读侧；RCU宽限期；lockdep |
+| 中断与时间 | 异常入口；GIC；IRQ domain；threaded IRQ；softirq；workqueue；timer wheel；hrtimer；clocksource；clockevent；tick/nohz |
+| 系统调用与IPC | syscall入口；信号；pipe；futex；共享内存；Unix socket；Binder及GKI差异 |
+| 文件与块设备 | VFS对象；路径查找；fd；page cache；writeback；ext4；块层bio；blk-mq；I/O调度 |
+| 驱动 | device/bus/driver；platform；DT匹配；probe defer；devres；regmap；DMA API；IOMMU；GPIO；I2C；SPI |
+| 网络 | socket；sk_buff；NAPI；RX/TX；路由；TCP；UDP；netfilter；CAN |
+| 音频 | ALSA core；PCM；ASoC card；DAI；DAPM；DMA PCM；音频时钟；XRUN |
+| 电源 | runtime PM；genpd；wakeup source；suspend流程；device PM callbacks；suspend_noirq；PSCI suspend；RTC；alarmtimer；cpuidle；cpufreq；PM QoS；恢复诊断 |
+| 隔离与安全 | cgroup v2；CPU controller；memory controller；namespace；capability；LSM；SELinux；seccomp |
+| 调试 | printk；ftrace；tracepoint；perf；eBPF；KASAN；KCSAN；hung task；watchdog；crash dump |
+| 综合 | 启动耗时；调度延迟；内存压力；驱动故障；音频卡顿；休眠唤醒；跨子系统分析 |
+
+## 验收标准
+每篇包含固定标签源码链接、结构与调用链、并发和异常边界、图、实验步骤及复习题。源码无法核实则明确标记；实验未运行不得标记实测。每个子系统结束检查知识依赖、链接与遗漏。全库完成后审查索引、重复章节、版本一致性、实验说明及公开内容安全。仅在全部专题完成后宣告项目完成。专题池为初版，后续按复杂度拆分。
