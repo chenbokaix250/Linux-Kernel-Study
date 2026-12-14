@@ -5,7 +5,7 @@
 ## 启动与进程调度
 - [x] 001 ARM64 boot
 - [x] 002 setup_arch / DTB / memblock
-- [ ] 003 MMU 与页表
+- [x] 003 MMU 与页表
 - [ ] 004 initcall
 - [ ] 005 SMP / PSCI
 - [ ] 006 task_struct
