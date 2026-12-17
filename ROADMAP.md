@@ -6,7 +6,7 @@
 - [x] 001 ARM64 boot
 - [x] 002 setup_arch / DTB / memblock
 - [x] 003 MMU 与页表
-- [ ] 004 initcall
+- [x] 004 initcall
 - [ ] 005 SMP / PSCI
 - [ ] 006 task_struct
 - [ ] 007 fork / clone
