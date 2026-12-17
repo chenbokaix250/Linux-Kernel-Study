@@ -6,7 +6,8 @@
 | 001 | [ARM64 启动与 PID 1](01-Boot/Day-001-arm64-boot.md) | 文档已交付，实验待执行 |
 | 002 | [setup_arch、DTB 与 memblock](01-Boot/Day-002-setup-arch-memblock.md) | 文档已交付，实验待执行 |
 | 003 | [ARM64 MMU 与页表](01-Boot/Day-003-arm64-mmu.md) | 文档已交付，实验待执行 |
-| 004 | initcall | 下一课 |
+| 004 | [Initcall](01-Boot/Day-004-initcall.md) | 文档已交付，实验待执行 |
+| 005 | SMP / PSCI | 下一课 |
 
 后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
 
