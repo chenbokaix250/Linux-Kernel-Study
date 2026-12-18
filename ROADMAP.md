@@ -7,11 +7,14 @@
 - [x] 002 setup_arch / DTB / memblock
 - [x] 003 MMU 与页表
 - [x] 004 initcall
-- [ ] 005 SMP / PSCI
+- [x] 005 SMP / PSCI（三篇正文已提交，实验待执行）
   - [x] 005-A ARM64 SMP：处理器发现、逻辑编号、CPU 掩码与拓扑（正文已提交）
   - [x] 005-B PSCI、多核启动源码与并发机制（正文已提交）
-  - [ ] 005-C CPU Hotplug、低功耗与故障诊断
+  - [x] 005-C CPU Hotplug、低功耗与故障诊断（正文已提交）
 - [ ] 006 task_struct
+  - [ ] 006-A 进程描述符、任务身份与资源关系
+  - [ ] 006-B task_struct 生命周期、引用计数与并发
+  - [ ] 006-C 进程状态与车载 Linux/Android 诊断实验
 - [ ] 007 fork / clone
 - [ ] 008 exec / ELF
 - [ ] 009 exit
