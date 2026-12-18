@@ -9,7 +9,7 @@
 - [x] 004 initcall
 - [ ] 005 SMP / PSCI
   - [x] 005-A ARM64 SMP：处理器发现、逻辑编号、CPU 掩码与拓扑（正文已提交）
-  - [ ] 005-B PSCI、多核启动源码与并发机制
+  - [x] 005-B PSCI、多核启动源码与并发机制（正文已提交）
   - [ ] 005-C CPU Hotplug、低功耗与故障诊断
 - [ ] 006 task_struct
 - [ ] 007 fork / clone
