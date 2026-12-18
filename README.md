@@ -9,7 +9,8 @@
 | 004 | [Initcall](01-Boot/Day-004-initcall.md) | 文档已交付，实验待执行 |
 | 005-A | [ARM64 SMP：处理器发现、逻辑编号、CPU 掩码与拓扑](01-Boot/Day-005-A-smp-architecture.md) | 正文已交付，实验待执行 |
 | 005-B | [PSCI、多核启动源码与并发机制](01-Boot/Day-005-B-psci-cpu-bringup.md) | 正文已交付，实验待执行 |
-| 005-C | CPU Hotplug、低功耗与故障诊断 | 下一课 |
+| 005-C | [CPU Hotplug、低功耗与故障诊断](01-Boot/Day-005-C-hotplug-power-debug.md) | 正文已交付，实验待执行 |
+| 006 | task_struct：进程描述符与生命周期 | 下一课 |
 
 后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
 
