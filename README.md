@@ -7,7 +7,9 @@
 | 002 | [setup_arch、DTB 与 memblock](01-Boot/Day-002-setup-arch-memblock.md) | 文档已交付，实验待执行 |
 | 003 | [ARM64 MMU 与页表](01-Boot/Day-003-arm64-mmu.md) | 文档已交付，实验待执行 |
 | 004 | [Initcall](01-Boot/Day-004-initcall.md) | 文档已交付，实验待执行 |
-| 005 | SMP / PSCI | 下一课 |
+| 005-A | [ARM64 SMP：处理器发现、逻辑编号、CPU 掩码与拓扑](01-Boot/Day-005-A-smp-architecture.md) | 正文已交付，实验待执行 |
+| 005-B | PSCI、多核启动源码与并发机制 | 下一课 |
+| 005-C | CPU Hotplug、低功耗与故障诊断 | 待交付 |
 
 后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
 
