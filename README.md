@@ -11,8 +11,8 @@
 | 005-B | [PSCI、多核启动源码与并发机制](01-Boot/Day-005-B-psci-cpu-bringup.md) | 正文已交付，实验待执行 |
 | 005-C | [CPU Hotplug、低功耗与故障诊断](01-Boot/Day-005-C-hotplug-power-debug.md) | 正文已交付，实验待执行 |
 | 006-A | [task_struct：进程描述符、任务身份与资源关系](02-Process/Day-006-A-task-struct.md) | 正文已交付，实验待执行 |
-| 006-B | task_struct 生命周期、引用计数与并发 | 下一课 |
-| 006-C | 进程状态与车载 Linux/Android 诊断实验 | 待编写 |
+| 006-B | [task_struct 生命周期、引用计数与并发](02-Process/Day-006-B-task-lifecycle.md) | 正文已交付，实验待执行 |
+| 006-C | 进程状态与车载 Linux/Android 诊断实验 | 下一课 |
 
 后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
 
