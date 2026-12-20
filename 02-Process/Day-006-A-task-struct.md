@@ -254,7 +254,7 @@ static int shared = 42;
 static void *worker(void *arg)
 {
     (void)arg;
-    printf("worker pid=%ld tid=%ld shared=%p value=%d\\n",
+    printf("worker pid=%ld tid=%ld shared=%p value=%d\n",
            (long)getpid(), (long)syscall(SYS_gettid),
            (void *)&shared, shared);
     sleep(30);
@@ -263,7 +263,7 @@ static void *worker(void *arg)
 int main(void)
 {
     pthread_t t[2];
-    printf("main pid=%ld tid=%ld shared=%p\\n",
+    printf("main pid=%ld tid=%ld shared=%p\n",
            (long)getpid(), (long)syscall(SYS_gettid),
            (void *)&shared);
     fflush(stdout);
