@@ -12,7 +12,7 @@
   - [x] 005-B PSCI、多核启动源码与并发机制（正文已提交）
   - [x] 005-C CPU Hotplug、低功耗与故障诊断（正文已提交）
 - [ ] 006 task_struct
-  - [ ] 006-A 进程描述符、任务身份与资源关系
+  - [x] 006-A [进程描述符、任务身份与资源关系](02-Process/Day-006-A-task-struct.md)（正文已提交，实验待执行）
   - [ ] 006-B task_struct 生命周期、引用计数与并发
   - [ ] 006-C 进程状态与车载 Linux/Android 诊断实验
 - [ ] 007 fork / clone
