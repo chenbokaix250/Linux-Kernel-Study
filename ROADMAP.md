@@ -20,6 +20,9 @@
   - [x] 007-B [创建事务、并发与异常回滚](02-Process/Day-007-B-fork-clone.md)（正文已提交，实验待执行）
   - [x] 007-C [fork / clone 工程实验](02-Process/Day-007-C-fork-clone.md)（正文已提交，实验待执行）
 - [ ] 008 exec / ELF
+  - [x] 008-A [架构与数据结构](02-Process/Day-008-A-exec-elf.md)（正文已提交，实验待执行）
+  - [ ] 008-B 源码、并发与异常
+  - [ ] 008-C 工程实验
 - [ ] 009 exit
 - [ ] 010 kthread
 - [ ] 011 scheduler core
