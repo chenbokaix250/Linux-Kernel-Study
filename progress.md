@@ -14,5 +14,7 @@
 - 006 task_struct 的 A/B/C 三篇正文均已提交，实验待执行。
 - 2026-12-25：Day 007-A [正文](02-Process/Day-007-A-fork-clone.md) 已提交（8e98914bb674246ef8600cb13fcb4d41ae92bcdf）；7497 个中文汉字（剔除代码块及链接），固定标签 stable 镜像四个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
 - 2026-12-27：Day 007-B [正文](02-Process/Day-007-B-fork-clone.md) 已提交（8a208c9f2d7e7cefd38f39b920d530ba8ebcfe02）；6648 个中文汉字（剔除代码块及链接），固定标签 stable 镜像五个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
-- 下一编号：007-C，fork / clone 工程实验。
+- 2026-12-27：Day 007-C [正文](02-Process/Day-007-C-fork-clone.md) 已提交（d23f4c36c31bed5d6d27858a0a88206af5835342）；4216 个中文汉字（剔除代码块及链接），固定标签 stable 镜像六个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
+- 007 fork / clone A/B/C 三篇正文全部归档，实验待执行。
+- 下一编号：008-A，exec / ELF 架构与数据结构。
 - 归档：GitHub main 分支；本地可通过 git clone / git pull 同步。
