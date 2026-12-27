@@ -15,7 +15,8 @@
 | 006-C | [进程状态与车载 Linux/Android 诊断实验](02-Process/Day-006-C-task-diagnostics.md) | 正文已交付，实验待执行 |
 | 007-A | [fork / clone：创建接口与参数模型](02-Process/Day-007-A-fork-clone.md) | 正文已交付，实验待执行 |
 | 007-B | [创建事务、并发与异常回滚](02-Process/Day-007-B-fork-clone.md) | 正文已交付，实验待执行 |
-| 007-C | fork / clone 工程实验 | 下一课 |
+| 007-C | [fork / clone 工程实验](02-Process/Day-007-C-fork-clone.md) | 正文已交付，实验待执行 |
+| 008-A | exec / ELF：架构与数据结构 | 下一课 |
 
 后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
 
