@@ -13,5 +13,6 @@
 - 2026-12-20：Day 006-C 正文已提交（cc23c6689ab4f6a3a3b3ed72630ff5e8e55b23ce）；正文约5630个中文汉字（剔除代码块及链接），同标签 stable 镜像五个文件已核验，实验未运行，官方 tarball 哈希未独立验证。
 - 006 task_struct 的 A/B/C 三篇正文均已提交，实验待执行。
 - 2026-12-25：Day 007-A [正文](02-Process/Day-007-A-fork-clone.md) 已提交（8e98914bb674246ef8600cb13fcb4d41ae92bcdf）；7497 个中文汉字（剔除代码块及链接），固定标签 stable 镜像四个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
-- 下一编号：007-B，创建事务、并发与异常回滚；后续 007-C 工程实验。
+- 2026-12-27：Day 007-B [正文](02-Process/Day-007-B-fork-clone.md) 已提交（8a208c9f2d7e7cefd38f39b920d530ba8ebcfe02）；6648 个中文汉字（剔除代码块及链接），固定标签 stable 镜像五个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
+- 下一编号：007-C，fork / clone 工程实验。
 - 归档：GitHub main 分支；本地可通过 git clone / git pull 同步。
