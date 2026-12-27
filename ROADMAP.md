@@ -15,10 +15,10 @@
   - [x] 006-A [进程描述符、任务身份与资源关系](02-Process/Day-006-A-task-struct.md)（正文已提交，实验待执行）
   - [x] 006-B [task_struct 生命周期、引用计数与并发](02-Process/Day-006-B-task-lifecycle.md)（正文已提交，实验待执行）
   - [x] 006-C [进程状态与车载 Linux/Android 诊断实验](02-Process/Day-006-C-task-diagnostics.md)（正文已提交，实验待执行）
-- [ ] 007 fork / clone
+- [x] 007 fork / clone（A/B/C 正文已提交，实验待执行）
   - [x] 007-A [创建接口与参数模型](02-Process/Day-007-A-fork-clone.md)（正文已提交，实验待执行）
   - [x] 007-B [创建事务、并发与异常回滚](02-Process/Day-007-B-fork-clone.md)（正文已提交，实验待执行）
-  - [ ] 007-C fork / clone 工程实验
+  - [x] 007-C [fork / clone 工程实验](02-Process/Day-007-C-fork-clone.md)（正文已提交，实验待执行）
 - [ ] 008 exec / ELF
 - [ ] 009 exit
 - [ ] 010 kthread
