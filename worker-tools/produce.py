@@ -119,6 +119,10 @@ def index_changes(repo, rows, found, key, rel, n):
     return texts, next_id
 
 def validate_draft(draft, source, key, repo, found):
+    for name, limit in (("manifest.json", 32_768), ("article.md", 150_000)):
+        candidate = draft / name
+        if candidate.is_symlink() or not candidate.is_file() or candidate.stat().st_size > limit:
+            raise ValueError("invalid draft file: " + name)
     data = json.loads(read(draft/"manifest.json"))
     rel = data["path"]
     if not re.fullmatch(r"[0-9]{2}-[A-Za-z0-9_-]+/Day-"+key+r"-[a-z0-9][a-z0-9-]*\.md", rel):
@@ -151,6 +155,8 @@ def main():
     ap.add_argument("--state", type=P, required=True)
     ap.add_argument("--max-articles", type=int, default=1, choices=range(1, 7))
     ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--require-draft", action="store_true", help="Validate an existing draft; never invoke Codex.")
+    ap.add_argument("--expected-base", help="Reject remote changes after a separately generated draft.")
     a = ap.parse_args()
     repo, src, state = (x.expanduser().resolve() for x in (a.repo,a.source,a.state))
     if repo == src or state.is_relative_to(repo) or state.is_relative_to(src):
@@ -167,6 +173,8 @@ def main():
     for _ in range(a.max_articles):
         git(repo,"fetch","origin","main")
         head, upstream = git(repo,"rev-parse","HEAD"),git(repo,"rev-parse","origin/main")
+        if a.expected_base and upstream != a.expected_base:
+            raise ValueError("remote base changed since draft planning; do not publish")
         if pending.exists():
             saved = json.loads(read(pending))
             if head != saved["commit"] or git(repo,"merge-base",head,upstream) not in (head,upstream):
@@ -205,6 +213,8 @@ def main():
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
             needs_generation = True
         if needs_generation:
+            if a.require_draft:
+                raise ValueError(f"required draft {key} absent or invalid; do not invoke Codex")
             prompt = f"""Write one full original Chinese Linux kernel study article {key}: {rows[key[:3]][1][1]} ({LABEL[key[-1]]}).
 Use Linux {TAG}, ARM64. Read 3–6 relevant files from the local source repository {src} using git show {TAG}:path; verify each blob SHA with git rev-parse {TAG}:path. Existing project indices and neighboring articles are read-only at {repo}. Reuse them for naming, avoid duplication. Only write in current draft directory; never commit, push, change repo or kernel source, access secrets, or use nonpublic information.
 Write article.md (4000–8000 Chinese Han characters excluding code blocks and Markdown links), with source paths, blob SHAs, actual call paths, architecture/locks/errors as relevant, Mermaid, vehicle Android/Yocto generic applications, experiment commands and expected outcomes explicitly UNRUN, review questions. A architecture, B implementation/concurrency, C labs. State source is fixed-tag checkout and official archive not independently verified.

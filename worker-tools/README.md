@@ -43,3 +43,11 @@ PATH=/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin
 - 索引与正文同一原子提交，索引不写自引用 commit SHA；可用 git log -1 -- <正文路径> 和实际回读记录查询。验收任务只统计真实正文，不统计生产程序及测试代码。
 
 自动门槛只校验字数、路径、固定标签 blob、基本格式与索引；技术准确性、图示及实验质量仍需人工/后续审查。未经运行的实验明确标注，不假报实测。公开仓库不得加入公司内部资料或凭据。
+
+## GitHub 托管 Linux runner（独立生产可选方案）
+
+此前会话型云计算环境的 Codex home 为只读，设置可写 SQLite/日志位置后仍无法启动子进程；会话也没有 GitHub 命令行凭据。GitHub Actions 使用独立 runner，官方 Codex Action 在仅有仓库读权限的生成任务中运行，独立发布任务使用临时 GITHUB_TOKEN 写权限，并由 Worker 重新验证固定源码、正文、四索引和远端 blob。两任务之间仅传递正文和 manifest，不传递密钥。依赖 Actions 固定到经查询的 commit SHA，生成任务使用 drop-sudo 与 workspace-write，不关闭 TLS 或安全策略。
+
+默认不启用付费生产。修改工作流或生产脚本的 push 触发仅预检；也可在仓库 Actions 选择 Kernel study production，手动 Run workflow → preflight；该模式只核验源标签、下一编号与 Git dry-run，不调用模型、不生成正文、不提交。dry-run 不等于真正拥有最终写入权限。经用户同意按量 API 计费后，在仓库 Settings → Secrets and variables → Actions 新建仓库 Secret LINUX_STUDY_OPENAI_API_KEY（不要发到聊天或提交到仓库），以及仓库 Variable LINUX_STUDY_PRODUCTION_ENABLED=true。随后手动选择 produce，等待实际 main 新正文提交和 SHA 回读成功。定时触发才会在显式启用变量后运行，每 6 小时一次（北京时间 00/06/12/18；GitHub 排队可能延迟）。任何一次只处理一个子篇，跨次限额及实际产量需另测。
+
+若生成阶段失败，不允许发布空稿；publish 使用 --require-draft 禁止再启动子 Codex，并以 --expected-base 防止基线变化导致误发布；非强推，远端发生并发更改时停止。未实际运行托管 workflow 前不得宣称端到端修复；API 额度与 ChatGPT 订阅额度不同。

@@ -1,0 +1,113 @@
+name: Kernel study production
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kernel-study-production.yml'
+      - 'worker-tools/cloud_plan.py'
+      - 'worker-tools/produce.py'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preflight (no API calls) or produce (requires opt-in and API secret)"
+        type: choice
+        options: [preflight, produce]
+        default: preflight
+  schedule:
+    # Beijing 00:00, 06:00, 12:00, 18:00 (UTC+8).
+    - cron: '0 4,10,16,22 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: kernel-study-main-production
+  cancel-in-progress: false
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.LINUX_STUDY_PRODUCTION_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      id: ${{ steps.plan.outputs.id }}
+    steps:
+      - name: Check paid production opt-in
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        env:
+          OPT_IN: ${{ vars.LINUX_STUDY_PRODUCTION_ENABLED }}
+          HAS_KEY: ${{ secrets.LINUX_STUDY_OPENAI_API_KEY != '' }}
+        run: |
+          test "$OPT_IN" = true || { echo 'Production not enabled'; exit 1; }
+          test "$HAS_KEY" = true || { echo 'API secret not configured'; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          path: study
+          persist-credentials: false
+      - name: Clone exact kernel source
+        run: git clone --depth 1 --single-branch --branch v6.12.121 https://github.com/gregkh/linux.git linux
+      - name: Plan next missing article
+        id: plan
+        run: python3 study/worker-tools/cloud_plan.py plan --repo study --source linux --state state
+      - name: Generate article with isolated official Codex Action
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1
+        with:
+          openai-api-key: ${{ secrets.LINUX_STUDY_OPENAI_API_KEY }}
+          prompt: ${{ steps.plan.outputs.prompt }}
+          working-directory: ${{ steps.plan.outputs.draft }}
+          safety-strategy: drop-sudo
+          sandbox: workspace-write
+          codex-args: '["--skip-git-repo-check","--ephemeral"]'
+      - name: Validate generated article against fixed source
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        run: python3 study/worker-tools/cloud_plan.py check --repo study --source linux --state state
+      - name: Transfer only validated draft
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-study-draft
+          path: |
+            ${{ steps.plan.outputs.draft }}/article.md
+            ${{ steps.plan.outputs.draft }}/manifest.json
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: draft
+    if: github.ref == 'refs/heads/main' && needs.draft.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      BASE: ${{ needs.draft.outputs.base }}
+      ARTICLE: ${{ needs.draft.outputs.id }}
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          path: study
+          persist-credentials: true
+      - name: Confirm expected base and Git push capability
+        run: |
+          [[ "$ARTICLE" =~ ^[0-9]{3}-[ABC]$ ]]
+          test "$(git -C study rev-parse HEAD)" = "$BASE"
+          git -C study push --dry-run origin HEAD:main
+      - name: Fetch fixed tag (blob-on-demand)
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        run: |
+          git clone --filter=blob:none --no-checkout --depth 1 --single-branch --branch v6.12.121 https://github.com/gregkh/linux.git linux
+          test "$(git -C linux rev-parse 'v6.12.121^{commit}')" = 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+      - name: Get draft
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: linux-study-draft
+          path: state/drafts/${{ needs.draft.outputs.id }}
+      - name: Validate, commit, push and read back (no model access)
+        if: github.event_name == 'schedule' || inputs.mode == 'produce'
+        run: |
+          git -C study config user.name 'kernel-study-worker[bot]'
+          git -C study config user.email 'kernel-study-worker@users.noreply.github.com'
+          python3 study/worker-tools/produce.py --repo study --source linux --state state --max-articles 1 --require-draft --expected-base "$BASE"
+          cat state/last-success.json >> "$GITHUB_STEP_SUMMARY"
