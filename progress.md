@@ -17,5 +17,6 @@
 - 2026-12-27：Day 007-C [正文](02-Process/Day-007-C-fork-clone.md) 已提交（d23f4c36c31bed5d6d27858a0a88206af5835342）；4216 个中文汉字（剔除代码块及链接），固定标签 stable 镜像六个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
 - 007 fork / clone A/B/C 三篇正文全部归档，实验待执行。
 - 2026-12-27：Day 008-A [正文](02-Process/Day-008-A-exec-elf.md) 已提交（0a77ea3d724104edde0c9c76258ede12f2029a2b）；5252 个中文汉字（剔除代码块及链接），固定标签 stable 镜像五个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
-- 下一编号：008-B，exec / ELF 源码、并发与异常；后续 008-C 工程实验。
+- 2026-12-28：Day 008-B [正文](02-Process/Day-008-B-exec-elf.md) 已归档；6335 个中文汉字，固定标签源码 SHA 已核验，实验待执行。正文提交 SHA 通过 git log -- 02-Process/Day-008-B-exec-elf.md 查询（正文与索引原子提交）。
+- 下一编号：008-C，exec / ELF：工程实验。
 - 归档：GitHub main 分支；本地可通过 git clone / git pull 同步。

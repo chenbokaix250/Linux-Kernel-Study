@@ -21,7 +21,7 @@
   - [x] 007-C [fork / clone 工程实验](02-Process/Day-007-C-fork-clone.md)（正文已提交，实验待执行）
 - [ ] 008 exec / ELF
   - [x] 008-A [架构与数据结构](02-Process/Day-008-A-exec-elf.md)（正文已提交，实验待执行）
-  - [ ] 008-B 源码、并发与异常
+  - [x] 008-B [源码、并发与异常](02-Process/Day-008-B-exec-elf.md)（正文已提交，实验待执行）
   - [ ] 008-C 工程实验
 - [ ] 009 exit
 - [ ] 010 kthread
