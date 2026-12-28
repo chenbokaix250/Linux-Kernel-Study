@@ -15,6 +15,8 @@
 
 - 2026-12-28 独立生产交付：008-B（6335 中文汉字），累计 11/540，余 529；下一篇 008-C，exec / ELF：工程实验。
 
+- 2026-12-28 独立生产交付：008-C（5188 中文汉字），累计 12/540，余 528；下一篇 001-A，ARM64 内核启动与 PID 1：架构与数据结构。
+
 ## 2. 倒排里程碑
 
 | 截止（北京时间，当日结束） | 深度正文累计验收 | 本段新增 | 范围及备注 |
@@ -53,7 +55,7 @@
 | 005 | ARM64 SMP、PSCI 与 CPU Hotplug | 已归档 | 已归档 | 已归档 |
 | 006 | task_struct 任务身份、资源与生命周期 | 已归档 | 已归档 | 已归档 |
 | 007 | fork / clone | [已归档](02-Process/Day-007-A-fork-clone.md) | [已归档](02-Process/Day-007-B-fork-clone.md) | [已归档](02-Process/Day-007-C-fork-clone.md) |
-| 008 | exec / ELF | [已归档](02-Process/Day-008-A-exec-elf.md) | [已归档](02-Process/Day-008-B-exec-elf.md) | 待编写 |
+| 008 | exec / ELF | [已归档](02-Process/Day-008-A-exec-elf.md) | [已归档](02-Process/Day-008-B-exec-elf.md) | [已归档](02-Process/Day-008-C-exec-elf.md) |
 | 009 | exit、wait 与任务回收 | 待编写 | 待编写 | 待编写 |
 | 010 | kthread 内核线程 | 待编写 | 待编写 | 待编写 |
 | 011 | 调度器核心架构 | 待编写 | 待编写 | 待编写 |

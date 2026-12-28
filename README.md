@@ -18,7 +18,8 @@
 | 007-C | [fork / clone 工程实验](02-Process/Day-007-C-fork-clone.md) | 正文已交付，实验待执行 |
 | 008-A | [exec / ELF：架构与数据结构](02-Process/Day-008-A-exec-elf.md) | 正文已交付，实验待执行 |
 | 008-B | [exec / ELF：源码、并发与异常](02-Process/Day-008-B-exec-elf.md) | 正文已交付，实验待执行 |
-| 008-C | exec / ELF：工程实验 | 下一课 |
+| 008-C | [exec / ELF：工程实验](02-Process/Day-008-C-exec-elf.md) | 正文已交付，实验待执行 |
+| 001-A | ARM64 内核启动与 PID 1：架构与数据结构 | 下一课 |
 
 后续路线：启动 → 进程/调度 → 内存 → 同步 → 中断/定时器 → 系统调用/IPC → VFS/块设备 → 驱动 → 网络 → 音频 → 电源 → 隔离/安全 → 调试 → 工程实践。
 

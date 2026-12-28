@@ -19,10 +19,10 @@
   - [x] 007-A [创建接口与参数模型](02-Process/Day-007-A-fork-clone.md)（正文已提交，实验待执行）
   - [x] 007-B [创建事务、并发与异常回滚](02-Process/Day-007-B-fork-clone.md)（正文已提交，实验待执行）
   - [x] 007-C [fork / clone 工程实验](02-Process/Day-007-C-fork-clone.md)（正文已提交，实验待执行）
-- [ ] 008 exec / ELF
+- [x] 008 exec / ELF
   - [x] 008-A [架构与数据结构](02-Process/Day-008-A-exec-elf.md)（正文已提交，实验待执行）
   - [x] 008-B [源码、并发与异常](02-Process/Day-008-B-exec-elf.md)（正文已提交，实验待执行）
-  - [ ] 008-C 工程实验
+  - [x] 008-C [工程实验](02-Process/Day-008-C-exec-elf.md)（正文已提交，实验待执行）
 - [ ] 009 exit
 - [ ] 010 kthread
 - [ ] 011 scheduler core
