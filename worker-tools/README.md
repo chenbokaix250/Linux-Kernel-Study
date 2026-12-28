@@ -22,7 +22,7 @@ codex login status
 python3 study/worker-tools/produce.py --repo "$PWD/study" --source "$PWD/linux" --state "$PWD/state" --max-articles 1
 ```
 
-第一次真实运行的验收条件：新正文 4000–8000 汉字，源码 blob SHA 与本地固定标签一致；正文和四索引在同一 Git commit 提交 main；远端回读每文件 blob 一致；state/last-success.json 保存实际 commit SHA。仅进度报告不能通过。当前编号由 progress 和真实文件决定；在途专题结束后优先补 001–004，然后继续编号。默认每轮一篇，通过验收后可逐步增加至 4–6 篇，实际产能需测，不保证达成历史里程碑。
+第一次真实运行的验收条件：新正文 4000–8000 汉字，源码 blob SHA 与本地固定标签一致；正文和四索引在同一 Git commit 提交 main；远端回读每文件 blob 一致；state/last-success.json 保存实际 commit SHA。仅进度报告不能通过。当前编号以真实文件和用户确认的顺序决定：005–180 按 A/B/C 主线递增（目前 009-A），001–004 独立补缺，默认主线结束后处理；历史提示不得打断主线。默认每轮一篇，通过验收后可逐步增加至 4–6 篇，实际产能需测，不保证达成历史里程碑。
 
 ## 持久化调度（Linux / Mac）
 

@@ -51,12 +51,10 @@ def articles(repo):
     return found
 
 def choose(rows, found, hint):
-    keys = [f"{num}-{part}" for num in sorted(rows) for part in "ABC"]
-    # Complete the currently active parent first, then return to earliest missing ID.
-    if hint and hint[:3] in rows and hint not in found:
-        same = [x for x in keys if x[:3] == hint[:3] and x not in found]
-        if same:
-            return same[0]
+    # User-approved main study sequence: 005–180 first, historical 001–004
+    # A/B/C backfill independently afterward. Hints never override this queue.
+    nums = sorted(rows, key=lambda num: (int(num) < 5, int(num)))
+    keys = [f"{num}-{part}" for num in nums for part in "ABC"]
     return next((x for x in keys if x not in found), None)
 
 def count_han(doc):
@@ -81,9 +79,7 @@ def index_changes(repo, rows, found, key, rel, n):
     topic = rows[num][1][1]
     label = topic + "：" + LABEL[part]
     updated = dict(found, **{key: rel})
-    next_id = choose(rows, updated, f"{num}-A")
-    # choose() ignores hint when A already exists; finish remaining siblings explicitly.
-    next_id = next((f"{num}-{x}" for x in "ABC" if f"{num}-{x}" not in updated), next_id)
+    next_id = choose(rows, updated, None)
     if next_id is None:
         next_label = "全部深化正文已归档，转最终验收"
     else:
