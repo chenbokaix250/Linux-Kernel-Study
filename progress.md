@@ -20,5 +20,6 @@
 - 2026-12-28：Day 008-B [正文](02-Process/Day-008-B-exec-elf.md) 已归档；6335 个中文汉字，固定标签源码 SHA 已核验，实验待执行。正文提交 SHA 通过 git log -- 02-Process/Day-008-B-exec-elf.md 查询（正文与索引原子提交）。
 - 2026-12-28：Day 008-C [正文](02-Process/Day-008-C-exec-elf.md) 已归档；5188 个中文汉字，固定标签源码 SHA 已核验，实验待执行。正文提交 SHA 通过 git log -- 02-Process/Day-008-C-exec-elf.md 查询（正文与索引原子提交）。
 - 2026-12-28：用户确认保持主线连续，009–180 依次完成 A/B/C；001–004 的 12 篇深化正文作为独立补缺队列，历史概述保留。累计 12/540，余 528，无正文或完成数变更。
-- 下一编号：009-A，exit、wait 与任务回收：架构与数据结构。
+- 2026-12-29：Day 009-A [正文](02-Process/Day-009-A-exit-wait.md) 已提交（ab3b8dfda2468658fd640c9f22e3c8e8d55a85ac）；6936 个中文汉字，固定标签 stable 镜像六个文件已核验，main 与提交 SHA 回读一致；实验未运行，官方 tarball 哈希未独立验证。
+- 下一编号：009-B，exit、wait 与任务回收：源码、并发与异常。
 - 归档：GitHub main 分支；本地可通过 git clone / git pull 同步。
