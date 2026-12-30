@@ -23,11 +23,14 @@
   - [x] 008-A [架构与数据结构](02-Process/Day-008-A-exec-elf.md)（正文已提交，实验待执行）
   - [x] 008-B [源码、并发与异常](02-Process/Day-008-B-exec-elf.md)（正文已提交，实验待执行）
   - [x] 008-C [工程实验](02-Process/Day-008-C-exec-elf.md)（正文已提交，实验待执行）
-- [ ] 009 exit、wait 与任务回收
+- [x] 009 exit、wait 与任务回收（三篇正文已提交，ARM64 实验待验证）
   - [x] 009-A [架构与数据结构](02-Process/Day-009-A-exit-wait.md)（正文已提交，实验待执行）
   - [x] 009-B [源码、并发与异常](02-Process/Day-009-B-exit-wait.md)（正文已提交，实验待执行）
-  - [ ] 009-C 工程实验（下一课）
+  - [x] 009-C [工程实验](02-Process/Day-009-C-exit-wait.md)（x86_64 临时环境六项实验通过，ARM64 待验证）
 - [ ] 010 kthread
+  - [ ] 010-A 架构与数据结构（下一课）
+  - [ ] 010-B 源码、并发与异常
+  - [ ] 010-C 工程实验
 - [ ] 011 scheduler core
 - [ ] 012 EEVDF
 - [ ] 013 RT / deadline
