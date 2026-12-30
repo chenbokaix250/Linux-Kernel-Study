@@ -21,7 +21,8 @@
 | 008-C | [exec / ELF：工程实验](02-Process/Day-008-C-exec-elf.md) | 正文已交付，实验待执行 |
 | 009-A | [exit、wait 与任务回收：架构与数据结构](02-Process/Day-009-A-exit-wait.md) | 正文已交付，实验待执行 |
 | 009-B | [exit、wait 与任务回收：源码、并发与异常](02-Process/Day-009-B-exit-wait.md) | 正文已交付，实验待执行 |
-| 009-C | exit、wait 与任务回收：工程实验 | 下一课 |
+| 009-C | [exit、wait 与任务回收：工程实验](02-Process/Day-009-C-exit-wait.md) | 正文已交付，x86_64 临时环境六项实验通过，ARM64 待验证 |
+| 010-A | kthread 内核线程：架构与数据结构 | 下一课 |
 
 主线从 009-A 顺序延续至 180-C；001–004 已有历史概述保留，12 篇 A/B/C 深化正文独立补缺，不计作完成。
 
