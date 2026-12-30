@@ -25,8 +25,8 @@
   - [x] 008-C [工程实验](02-Process/Day-008-C-exec-elf.md)（正文已提交，实验待执行）
 - [ ] 009 exit、wait 与任务回收
   - [x] 009-A [架构与数据结构](02-Process/Day-009-A-exit-wait.md)（正文已提交，实验待执行）
-  - [ ] 009-B 源码、并发与异常（下一课）
-  - [ ] 009-C 工程实验
+  - [x] 009-B [源码、并发与异常](02-Process/Day-009-B-exit-wait.md)（正文已提交，实验待执行）
+  - [ ] 009-C 工程实验（下一课）
 - [ ] 010 kthread
 - [ ] 011 scheduler core
 - [ ] 012 EEVDF
