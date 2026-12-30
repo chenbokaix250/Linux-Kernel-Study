@@ -21,6 +21,8 @@
 
 - 2026-12-29 恢复正文生产：009-A（6936 中文汉字，commit ab3b8dfda2468658fd640c9f22e3c8e8d55a85ac），main 与提交 SHA 双回读一致，累计 13/540，剩余 527；下一篇 009-B。单次手动生产通过，不代表独立自动 Worker 已验证。
 
+- 2026-12-30 实际交付：[009-B](02-Process/Day-009-B-exit-wait.md)（5761 中文汉字，commit 6d3f671f9e3e87be4990900d0f1b762ed62e4ad1），main 与提交 SHA 双回读一致，累计 14/540，剩余 526；下一篇 009-C。实验未运行，官方 tarball 哈希未独立验证。以 12 月 31 日至 1 月 24 日 25 个完整写作日计算，至少需要 22 篇/日；24 篇/日为补差目标，尚未证明稳定产能。
+
 ## 2. 倒排里程碑
 
 下表为历史基线目标，未达成的里程碑不作完成。最新顺序以 2026-12-28 用户确认的主线和补缺队列为准，原首段补缺范围已调整；累计数量目标不变。
@@ -62,7 +64,7 @@
 | 006 | task_struct 任务身份、资源与生命周期 | 已归档 | 已归档 | 已归档 |
 | 007 | fork / clone | [已归档](02-Process/Day-007-A-fork-clone.md) | [已归档](02-Process/Day-007-B-fork-clone.md) | [已归档](02-Process/Day-007-C-fork-clone.md) |
 | 008 | exec / ELF | [已归档](02-Process/Day-008-A-exec-elf.md) | [已归档](02-Process/Day-008-B-exec-elf.md) | [已归档](02-Process/Day-008-C-exec-elf.md) |
-| 009 | exit、wait 与任务回收 | [已归档](02-Process/Day-009-A-exit-wait.md) | 待编写 | 待编写 |
+| 009 | exit、wait 与任务回收 | [已归档](02-Process/Day-009-A-exit-wait.md) | [已归档](02-Process/Day-009-B-exit-wait.md) | 待编写 |
 | 010 | kthread 内核线程 | 待编写 | 待编写 | 待编写 |
 | 011 | 调度器核心架构 | 待编写 | 待编写 | 待编写 |
 | 012 | EEVDF 公平调度 | 待编写 | 待编写 | 待编写 |
